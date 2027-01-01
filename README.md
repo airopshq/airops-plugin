@@ -68,6 +68,23 @@ For clients that only support stdio/SSE transport:
 npx -y mcp-remote https://app.airops.com/mcp
 ```
 
+### Agent Foundation (a13n)
+
+AirOps is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#airops). In **Harness UI**, save the following YAML configuration and complete the OAuth sign-in flow:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-airops
+name: AirOps
+transport:
+  url: https://app.airops.com/mcp
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://app.airops.com/mcp` as a remote HTTP MCP server with OAuth.
+
 ## Available AirOps MCP Tools
 
 These skills orchestrate the following tools from the AirOps MCP server:
